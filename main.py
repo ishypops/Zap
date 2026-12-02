@@ -20,8 +20,7 @@ GREEN = (0, 255, 0)
 title_font = pygame.font.SysFont("Arial", 80, bold=True)
 button_font = pygame.font.SysFont("Arial", 40)
 
-
-print("hi")
+running = True
 
 
 
