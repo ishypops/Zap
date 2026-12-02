@@ -22,6 +22,25 @@ button_font = pygame.font.SysFont("Arial", 40)
 
 running = True
 
+while running:
+
+    screen.fill(PURPLE) # type: ignore
+
+    title = title_font.render("ZAP", True, YELLOW)
+    screen.blit(title, (400, 100))
+
+    button = pygame.Rect(350, 400, 300, 80)
+
+    pygame.draw.rect(screen, YELLOW, button, border_radius=15)
+
+    button_text = button_font.render(
+        "START GAME", True, BLACK
+    )
+
+    screen.blit(button_text, (390, 420))
+
+    for event in pygame.event.get():
+
 
 
 
