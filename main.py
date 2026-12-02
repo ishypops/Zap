@@ -23,6 +23,8 @@ button_font = pygame.font.SysFont("Arial", 40)
 
 running = True
 
+print("hello")
+
 
 
 
