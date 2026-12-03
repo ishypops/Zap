@@ -1,7 +1,7 @@
 import pygame
 import sys
 
-pygame.ini()
+pygame.init()
 
 WIDTH = 1000
 HEIGHT = 700
@@ -14,22 +14,39 @@ RED = (255, 0, 0)
 YELLOW = (255, 230, 0)
 BLUE = (0, 0, 255)
 GREEN = (0, 255, 0)
+PURPLE = (128, 0, 128)
+BLACK = (0, 0, 0)
 
 
 
 title_font = pygame.font.SysFont("Arial", 80, bold=True)
 button_font = pygame.font.SysFont("Arial", 40)
+button_font = pygame.font.SysFont("Arial", 40)
+
 
 running = True
+
+button = pygame.Rect(0, 0, 300, 80)
+button.center = (WIDTH // 2, 480)
+
 
 while running:
 
     screen.fill(PURPLE) # type: ignore
 
     title = title_font.render("ZAP", True, YELLOW)
-    screen.blit(title, (400, 100))
+    title_rect = title.get_rect(center=(WIDTH // 2, 140))
+    screen.blit(title, title_rect)
+    
+    subtitle = title_font.render(
+    "The most lightning fast card game of all time",
+    True,
+    YELLOW
+)
 
-    button = pygame.Rect(350, 400, 300, 80)
+    subtitle_rect = subtitle.get_rect(center=(WIDTH // 2, 230))
+    screen.blit(subtitle, subtitle_rect)
+
 
     pygame.draw.rect(screen, YELLOW, button, border_radius=15)
 
@@ -37,9 +54,23 @@ while running:
         "START GAME", True, BLACK
     )
 
-    screen.blit(button_text, (390, 420))
+    button_text_rect = button_text.get_rect(center=button.center)
+    screen.blit(button_text, button_text_rect)
 
     for event in pygame.event.get():
+
+        if event.type == pygame.QUIT:
+            running = False
+
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if button.collidepoint(event.pos):
+                print("WELCOME TO ZAP!")
+
+    pygame.display.flip()
+
+pygame.quit()
+sys.exit()
+
 
 
 
