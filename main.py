@@ -26,6 +26,11 @@ button_font = pygame.font.SysFont("Arial", 40)
 
 running = True
 
+game_started = False
+players = 4
+current_player = 1
+player_cards = [[], [], [], []]
+
 button = pygame.Rect(0, 0, 300, 80)
 button.center = (WIDTH // 2, 480)
 
@@ -64,15 +69,9 @@ while running:
 
         if event.type == pygame.MOUSEBUTTONDOWN:
             if button.collidepoint(event.pos):
-                print("WELCOME TO ZAP!")
+                game_started = True
 
     pygame.display.flip()
 
 pygame.quit()
 sys.exit()
-
-
-
-
-
-
