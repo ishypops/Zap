@@ -77,7 +77,6 @@ while running:
                     computer_players = 3
                     game_mode = "Ready"
 
-    # Main menu
     if not game_started:
 
         title = title_font.render("ZAP", True, YELLOW)
@@ -97,7 +96,6 @@ while running:
         button_text_rect = button_text.get_rect(center=button.center)
         screen.blit(button_text, button_text_rect)
 
-    # Game mode selection
     elif game_mode == "":
 
         title = title_font.render("CHOOSE GAME MODE", True, YELLOW)
@@ -112,7 +110,6 @@ while running:
         text = button_font.render("AGAINST COMPUTER", True, BLACK)
         screen.blit(text, (computer_button.x + 10, computer_button.y + 15))
 
-    # Computer opponent selection
     elif game_mode == "Computer":
 
         title = title_font.render("CHOOSE OPPONENTS", True, YELLOW)
@@ -131,7 +128,6 @@ while running:
         text = button_font.render("3 COMPUTERS", True, BLACK)
         screen.blit(text, (three_player_button.x + 5, 365))
 
-    # Multiplayer screen
     elif game_mode == "Multiplayer":
 
         game_title = title_font.render("LET'S PLAY ZAP!", True, YELLOW)
@@ -143,7 +139,6 @@ while running:
         turn_text = button_font.render("PLAYER 1'S TURN", True, YELLOW)
         screen.blit(turn_text, (350, 350))
 
-    # Computer game ready screen
     elif game_mode == "Ready":
 
         game_title = title_font.render("LET'S PLAY ZAP!", True, YELLOW)
