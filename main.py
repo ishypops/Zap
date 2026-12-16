@@ -1,4 +1,4 @@
-
+import random
 import pygame
 import sys
 
@@ -38,6 +38,31 @@ three_player_button = pygame.Rect(650, 350, 250, 70)
 players = 4
 current_player = 1
 player_cards = [[], [], [], []]
+
+#creating the card deck
+colours = ["Red", "Blue", "Green", "Yellow"]
+
+deck = []
+
+for colour in colours:
+    for number in range(10):
+        deck.append([colour, number])
+
+    random.shuffle(deck)
+
+    #dealing the correct amounts of cards
+for player in range(players):
+    for card in range(7):
+        player_cards[player].append(deck.pop())
+top_card = deck.pop()
+
+print("Cards dealt!")
+
+for player in range(players):
+    print("Player", player + 1, "has", len(player_cards[player]), "cards")
+
+print("Cards left in deck:", len(deck))
+print("Starting card:", top_card)
 
 button = pygame.Rect(0, 0, 300, 80)
 button.center = (WIDTH // 2, 480)
